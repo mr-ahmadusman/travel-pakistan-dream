@@ -10,22 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as RegisterRouteImport } from './routes/register'
-import { Route as PackagesRouteImport } from './routes/packages'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PackagesIndexRouteImport } from './routes/packages.index'
 import { Route as PackagesIdRouteImport } from './routes/packages.$id'
 import { Route as BookPackageIdRouteImport } from './routes/book.$packageId'
 
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PackagesRoute = PackagesRouteImport.update({
-  id: '/packages',
-  path: '/packages',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -48,10 +43,15 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PackagesIndexRoute = PackagesIndexRouteImport.update({
+  id: '/packages/',
+  path: '/packages/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PackagesIdRoute = PackagesIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => PackagesRoute,
+  id: '/packages/$id',
+  path: '/packages/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BookPackageIdRoute = BookPackageIdRouteImport.update({
   id: '/book/$packageId',
@@ -64,20 +64,20 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
-  '/packages': typeof PackagesRouteWithChildren
   '/register': typeof RegisterRoute
   '/book/$packageId': typeof BookPackageIdRoute
   '/packages/$id': typeof PackagesIdRoute
+  '/packages/': typeof PackagesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
-  '/packages': typeof PackagesRouteWithChildren
   '/register': typeof RegisterRoute
   '/book/$packageId': typeof BookPackageIdRoute
   '/packages/$id': typeof PackagesIdRoute
+  '/packages': typeof PackagesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -85,10 +85,10 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
-  '/packages': typeof PackagesRouteWithChildren
   '/register': typeof RegisterRoute
   '/book/$packageId': typeof BookPackageIdRoute
   '/packages/$id': typeof PackagesIdRoute
+  '/packages/': typeof PackagesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -97,30 +97,30 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/login'
-    | '/packages'
     | '/register'
     | '/book/$packageId'
     | '/packages/$id'
+    | '/packages/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/contact'
     | '/login'
-    | '/packages'
     | '/register'
     | '/book/$packageId'
     | '/packages/$id'
+    | '/packages'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/contact'
     | '/login'
-    | '/packages'
     | '/register'
     | '/book/$packageId'
     | '/packages/$id'
+    | '/packages/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -128,9 +128,10 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   LoginRoute: typeof LoginRoute
-  PackagesRoute: typeof PackagesRouteWithChildren
   RegisterRoute: typeof RegisterRoute
   BookPackageIdRoute: typeof BookPackageIdRoute
+  PackagesIdRoute: typeof PackagesIdRoute
+  PackagesIndexRoute: typeof PackagesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -140,13 +141,6 @@ declare module '@tanstack/react-router' {
       path: '/register'
       fullPath: '/register'
       preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/packages': {
-      id: '/packages'
-      path: '/packages'
-      fullPath: '/packages'
-      preLoaderRoute: typeof PackagesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -177,12 +171,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/packages/': {
+      id: '/packages/'
+      path: '/packages'
+      fullPath: '/packages/'
+      preLoaderRoute: typeof PackagesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/packages/$id': {
       id: '/packages/$id'
-      path: '/$id'
+      path: '/packages/$id'
       fullPath: '/packages/$id'
       preLoaderRoute: typeof PackagesIdRouteImport
-      parentRoute: typeof PackagesRoute
+      parentRoute: typeof rootRouteImport
     }
     '/book/$packageId': {
       id: '/book/$packageId'
@@ -194,26 +195,15 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface PackagesRouteChildren {
-  PackagesIdRoute: typeof PackagesIdRoute
-}
-
-const PackagesRouteChildren: PackagesRouteChildren = {
-  PackagesIdRoute: PackagesIdRoute,
-}
-
-const PackagesRouteWithChildren = PackagesRoute._addFileChildren(
-  PackagesRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   LoginRoute: LoginRoute,
-  PackagesRoute: PackagesRouteWithChildren,
   RegisterRoute: RegisterRoute,
   BookPackageIdRoute: BookPackageIdRoute,
+  PackagesIdRoute: PackagesIdRoute,
+  PackagesIndexRoute: PackagesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

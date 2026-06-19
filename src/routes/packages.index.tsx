@@ -4,7 +4,7 @@ import { PackageCard } from "@/components/PackageCard";
 import { Reveal } from "@/components/Reveal";
 import { packages, type PackageCategory } from "@/lib/packages";
 
-export const Route = createFileRoute("/packages")({
+export const Route = createFileRoute("/packages/")({
   head: () => ({
     meta: [
       { title: "All Packages — Travel Explorer Pakistan" },
