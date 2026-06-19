@@ -82,11 +82,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Travel Explorer Pakistan — Curated Trips to the Northern Areas" },
       { name: "description", content: "Discover Skardu, Hunza, Neelum, Swat and more with handcrafted family, friends, and honeymoon travel packages across Pakistan." },
       { name: "author", content: "Travel Explorer Pakistan" },
-      { property: "og:title", content: "Travel Explorer Pakistan" },
-      { property: "og:description", content: "Curated travel packages across Pakistan's most beautiful valleys." },
+      { property: "og:title", content: "Travel Explorer Pakistan — Curated Trips to the Northern Areas" },
+      { property: "og:description", content: "Discover Skardu, Hunza, Neelum, Swat and more with handcrafted family, friends, and honeymoon travel packages across Pakistan." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@TravelExplorerPK" },
+      { name: "twitter:title", content: "Travel Explorer Pakistan — Curated Trips to the Northern Areas" },
+      { name: "twitter:description", content: "Discover Skardu, Hunza, Neelum, Swat and more with handcrafted family, friends, and honeymoon travel packages across Pakistan." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/197ec9f4-15fe-45c9-8030-186627318835/id-preview-196e001b--50c0ada7-f5fd-416b-becc-41a51e256e38.lovable.app-1781863089129.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/197ec9f4-15fe-45c9-8030-186627318835/id-preview-196e001b--50c0ada7-f5fd-416b-becc-41a51e256e38.lovable.app-1781863089129.png" },
     ],
     links: [
       {
